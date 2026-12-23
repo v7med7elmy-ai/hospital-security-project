@@ -5,7 +5,7 @@
 
 <!-- Animated Typing Subtitle -->
 <a href="https://github.com/v7med7elmy-ai/hospital-security-project">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=750&lines=Securing+Healthcare+Data+Before+Production;Penetration+Testing%3A+sqlmap+%7C+Burp+Suite+%7C+OWASP+ZAP;Mitigating+SQL+Injection%2C+IDOR+%26+Brute-Force+Attacks" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=750&lines=Securing+Healthcare+Data+Before+Production;Penetration+Testing%3A+sqlmap+%7C+Burp+Suite+%7C+OWASP+ZAP;Mitigating+SQL+Injection%2C+IDOR%2C+CSRF+%26+Brute-Force" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -24,14 +24,14 @@
 
 ## Project Overview
 
-This repository demonstrates a complete **Web Application Security Lifecycle** for a **Hospital Patient Appointments Portal**. Acting as a Security Manager preparing the platform to go live, the project contrasts an **intentionally vulnerable baseline** against a **hardened, production-ready version**—covering threat modeling, active exploitation, and server-side defense.
+This repository demonstrates a complete **Web Application Security Lifecycle** for a **Hospital Patient Appointments Portal**. Acting as a Security Manager preparing the platform to go live, the project contrasts an **intentionally vulnerable baseline** against a **hardened, production-ready version**—covering threat modeling, active exploitation, automated scanning, and server-side defense.
 
 ```mermaid
 flowchart LR
-    A[User / Attacker] -->|HTTP :5000| B(Vulnerable App)
-    A -->|HTTPS :5001| C(Secured App)
+    A[User / Attacker] -->|HTTP :5000| B(hospital-app-vulnerable)
+    A -->|HTTPS :5001| C(secure_hospital_project)
     B -->|Raw SQL & No RBAC| D[(Plaintext DB)]
-    C -->|Parameterized SQL & RBAC| E[(Hashed DB - scrypt)]
+    C -->|Parameterized SQL, CSRF & RBAC| E[(Hashed DB - scrypt)]
 
     style B fill:#ff4b4b,stroke:#990000,stroke-width:2px,color:#fff
     style C fill:#00c853,stroke:#00600f,stroke-width:2px,color:#fff
@@ -51,14 +51,16 @@ flowchart LR
 | :--- | :---: | :--- | :---: | :--- |
 | **SQL Injection (SQLi)** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Raw string concatenation in `/login` and `/search`. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Parameterized queries (`?` placeholders) across all SQLite queries. |
 | **Broken Access Control (IDOR)** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Any logged-in user can access `/patient/<id>`. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Server-side role checks & ownership validation (`403 Access Denied`). |
-| **Insecure Password Storage** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Passwords stored in **plaintext** in `hospital.db`. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Salted hashing via **Werkzeug (`scrypt`)** + password policy. |
+| **Insecure Password Storage** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Passwords stored in **plaintext** in `hospital.db`. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Salted hashing via **Werkzeug (`scrypt`)** + password complexity policy. |
 | **Brute-Force Attacks** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Unlimited login attempts allowed. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Account lockout after **5 failed attempts** (60-second cooldown). |
+| **Missing CSRF Protection** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | No anti-CSRF tokens on POST forms. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Anti-CSRF tokens (`csrf_token`) enforced on form submissions. |
+| **Missing Security Headers** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | No CSP, Clickjacking, or MIME-sniffing protection. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Enforced `Content-Security-Policy` (`frame-ancestors 'none'`), `X-Content-Type-Options`, and `Cache-Control: no-store`. |
 | **Weak Session Secret** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Hardcoded weak key (`"123"`). | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Cryptographically secure random key (`os.urandom(24).hex()`). |
 | **Cleartext Traffic** | ![Vulnerable](https://img.shields.io/badge/VULNERABLE-FF1744?style=flat-square) | Unencrypted **HTTP** traffic. | ![Patched](https://img.shields.io/badge/PATCHED-00E676?style=flat-square) | Encrypted **HTTPS** using TLS (`ssl_context="adhoc"`). |
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
-## Penetration Testing Arsenal
+## Penetration Testing & Scan Reports
 
 <div align="center">
 
@@ -74,6 +76,18 @@ flowchart LR
 * **Burp Suite:** HTTP request interception, parameter manipulation, and IDOR exploitation.
 * **OWASP ZAP:** Automated active & passive vulnerability scanning (**Before & After** hardening).
 
+### OWASP ZAP Scan Comparison (Before vs. After)
+
+| Risk Level | Before Hardening (`Port 5000`) | After Hardening (`Port 5001`) | Notes |
+| :--- | :---: | :---: | :--- |
+| **High** | 1 (2 instances) | 1* (False Positive) | `*` Triggered by **Account Lockout** response change on `/login`; confirmed patched via parameterized queries & `sqlmap`. |
+| **Medium** | 3 | 1 | Resolved Anti-CSRF, Missing CSP, and Anti-Clickjacking alerts. |
+| **Low** | 2 | 1 | Resolved missing `X-Content-Type-Options` header. |
+
+### Evidence & Practical Demo
+* **ZAP Reports:** View full HTML scan reports in [`scan-reports/`](./scan-reports) (`zap_before-vulnerable.html` & `zap_after-secure.html`).
+* **Demo Videos:** Access all recorded practical attacks and verification demos in [`Videos.txt`](./Videos.txt).
+
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
 ## Repository Architecture
@@ -86,11 +100,17 @@ hospital-security-project/
 │   ├── create_db.py           # Plaintext database seeder
 │   └── hospital.db            # SQLite database
 │
-└── hospital-app-secure/       # Hardened & patched version (HTTPS :5001)
-    ├── templates/             # HTML templates
-    ├── app.py                 # Secured Flask application
-    ├── create_db.py           # Hashed (scrypt) database seeder
-    └── hospital.db            # Secured SQLite database
+├── secure_hospital_project/   # Hardened & patched version (HTTPS :5001)
+│   ├── templates/             # HTML templates (with CSRF protection)
+│   ├── app.py                 # Secured Flask application
+│   ├── create_db.py           # Hashed (scrypt) database seeder
+│   └── hospital.db            # Secured SQLite database
+│
+├── scan-reports/              # OWASP ZAP HTML Reports (Before & After)
+│   ├── zap_before-vulnerable.html
+│   └── zap_after-secure.html
+│
+└── Videos.txt                 # Google Drive links to practical attack & defense demos
 ```
 
 ## Quick Start Guide
@@ -121,7 +141,7 @@ Open: `http://127.0.0.1:5000`
 <br/>
 
 ```bash
-cd hospital-app-secure
+cd secure_hospital_project
 python create_db.py
 python app.py
 ```
