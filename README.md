@@ -17,6 +17,22 @@
 ![TLS](https://img.shields.io/badge/HTTPS-TLS_Secured-00C853?style=for-the-badge&logo=letsencrypt&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-00D4FF?style=for-the-badge)
 
+<br/><br/>
+
+<!-- Quick Access Action Buttons -->
+<a href="https://drive.google.com/file/d/1fTWVPe12c5QTCKYd-EbIrdZkQPo8ugSH/view?usp=sharing">
+  <img src="https://img.shields.io/badge/Watch_Demo-SQL_Injection_(sqlmap)-D50000?style=for-the-badge&logo=googledrive&logoColor=white" alt="SQLi Demo"/>
+</a>
+<a href="https://drive.google.com/file/d/1s7HdpmHDDf1p5CZDyad9I9S-hcr_EqP-/view?usp=sharing">
+  <img src="https://img.shields.io/badge/Watch_Demo-Burp_Suite_Attack-FF6633?style=for-the-badge&logo=googledrive&logoColor=white" alt="Burp Suite Demo"/>
+</a>
+<a href="https://drive.google.com/file/d/1rNgiFR5TQSH9QnF7yD25yBws3IgTz4x5/view?usp=sharing">
+  <img src="https://img.shields.io/badge/Watch_Demo-Project_%26_ZAP_Walkthrough-00549E?style=for-the-badge&logo=googledrive&logoColor=white" alt="Brute-Force"/>
+</a>
+<a href="./scan-reports">
+  <img src="https://img.shields.io/badge/View_Reports-OWASP_ZAP_(Before_%26_After)-00C853?style=for-the-badge&logo=owasp&logoColor=white" alt="ZAP Reports"/>
+</a>
+
 </div>
 
 <!-- Animated Divider -->
@@ -60,7 +76,7 @@ flowchart LR
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
-## Penetration Testing & Scan Reports
+## Practical Demos & Scan Reports
 
 <div align="center">
 
@@ -72,9 +88,13 @@ flowchart LR
 
 <br/>
 
-* **sqlmap:** Automated SQL Injection detection and database extraction against `/search` and `/login`.
-* **Burp Suite:** HTTP request interception, parameter manipulation, and IDOR exploitation.
-* **OWASP ZAP:** Automated active & passive vulnerability scanning (**Before & After** hardening).
+### Recorded Video Demonstrations
+
+| Demo | Focus Area | Video Link |
+| :--- | :--- | :---: |
+| **SQL Injection (`sqlmap`)** | Automated SQLi exploitation on `/login` & `/search` vs. parameterized defense | [![Watch Video](https://img.shields.io/badge/Watch-Google_Drive-D50000?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1fTWVPe12c5QTCKYd-EbIrdZkQPo8ugSH/view?usp=sharing) |
+| **Burp Suite Exploitation** | HTTP request interception, tampering, and access control verification | [![Watch Video](https://img.shields.io/badge/Watch-Google_Drive-FF6633?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1s7HdpmHDDf1p5CZDyad9I9S-hcr_EqP-/view?usp=sharing) |
+| **Project & Scan Walkthrough** | Repository overview and OWASP ZAP Before/After scan results | [![Watch Video](https://img.shields.io/badge/Watch-Google_Drive-00549E?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1rNgiFR5TQSH9QnF7yD25yBws3IgTz4x5/view?usp=sharing) |
 
 ### OWASP ZAP Scan Comparison (Before vs. After)
 
@@ -84,9 +104,7 @@ flowchart LR
 | **Medium** | 3 | 1 | Resolved Anti-CSRF, Missing CSP, and Anti-Clickjacking alerts. |
 | **Low** | 2 | 1 | Resolved missing `X-Content-Type-Options` header. |
 
-### Evidence & Practical Demo
-* **ZAP Reports:** View full HTML scan reports in [`scan-reports/`](./scan-reports) (`zap_before-vulnerable.html` & `zap_after-secure.html`).
-* **Demo Videos:** Access all recorded practical attacks and verification demos in [`Videos.txt`](./Videos.txt).
+* Full HTML reports are available in [`scan-reports/`](./scan-reports) (`zap_before-vulnerable.html` & `zap_after-secure.html`).
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -110,7 +128,7 @@ hospital-security-project/
 │   ├── zap_before-vulnerable.html
 │   └── zap_after-secure.html
 │
-└── Videos.txt                 # Google Drive links to practical attack & defense demos
+└── Videos.txt                 # Direct Google Drive links to practical demos
 ```
 
 ## Quick Start Guide
