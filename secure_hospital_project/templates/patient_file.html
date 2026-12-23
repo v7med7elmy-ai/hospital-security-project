@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Patient File{% endblock %}
+{% block content %}
+<nav class="nav">{% if session.get('role') == 'doctor' %}<a href="{{ url_for('doctor_patients') }}">My Patients</a>{% else %}<a href="{{ url_for('my_appointments') }}">My Appointments</a>{% endif %}
+<form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Logout</button></form></nav>
+<h2>Patient File #{{ patient_id }}</h2>
+<p class="muted">Name</p><p>{{ name }}</p>
+<p class="muted">Diagnosis</p><p>{{ diagnosis or "No record" }}</p>
+{% endblock %}

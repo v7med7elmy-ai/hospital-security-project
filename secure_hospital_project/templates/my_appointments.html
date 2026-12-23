@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+{% block content %}
+<nav class="nav"><a href="{{ url_for('my_appointments') }}">My Appointments</a><a href="{{ url_for('book') }}">Book</a><a href="{{ url_for('search') }}">Search Doctor</a>
+<form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Logout</button></form></nav>
+<h2>My Appointments</h2>
+<table><tr><th>Doctor</th><th>Date</th><th>Notes</th></tr>
+{% for a in appointments %}<tr><td>{{ a['doctor_name'] }}</td><td>{{ a['date'] }}</td><td>{{ a['notes'] }}</td></tr>
+{% else %}<tr><td colspan="3">No appointments yet</td></tr>{% endfor %}
+</table>
+{% endblock %}

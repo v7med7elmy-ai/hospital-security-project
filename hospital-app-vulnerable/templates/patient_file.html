@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient File</title>
+    <style>
+        body { font-family: Arial; background: #eef2f5; }
+        .box { width: 500px; margin: 50px auto; background: white;
+               padding: 25px; border-radius: 8px; }
+        .nav a { margin-right: 12px; }
+        .label { color: #666; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="nav">
+            <a href="/doctor_patients">My Patients</a>
+            <a href="/logout">Logout</a>
+        </div>
+        <h2>Patient File #{{ patient_id }}</h2>
+        <p class="label">Name</p>
+        <p>{{ name }}</p>
+        <p class="label">Diagnosis</p>
+        <p>{{ diagnosis or "No record" }}</p>
+    </div>
+</body>
+</html>

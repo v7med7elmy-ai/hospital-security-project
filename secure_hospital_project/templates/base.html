@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hospital Portal{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f5; margin: 0; color: #222; }
+        .box { max-width: 620px; width: calc(100% - 40px); margin: 50px auto; background: white; padding: 25px; border-radius: 8px; box-sizing: border-box; }
+        input, select, textarea { width: 100%; padding: 9px; margin: 6px 0 14px; box-sizing: border-box; }
+        button { padding: 10px 16px; background: #2a7de1; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1d65bb; }
+        .nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 22px; }
+        .nav form { margin: 0; }
+        .nav button { padding: 0; background: transparent; color: #0645ad; text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #2a7de1; color: white; }
+        .error { color: #b00020; }
+        .muted { color: #666; }
+    </style>
+</head>
+<body>
+    <main class="box">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

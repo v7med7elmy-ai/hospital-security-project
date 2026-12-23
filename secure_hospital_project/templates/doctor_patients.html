@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My Patients{% endblock %}
+{% block content %}
+<nav class="nav"><a href="{{ url_for('doctor_patients') }}">My Patients</a>
+<form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Logout</button></form></nav>
+<h2>My Patients</h2>
+<table><tr><th>Patient</th><th>Date</th><th>File</th></tr>
+{% for p in patients %}<tr><td>{{ p['patient_name'] }}</td><td>{{ p['date'] }}</td><td><a href="{{ url_for('patient_file', patient_id=p['patient_id']) }}">View file</a></td></tr>
+{% else %}<tr><td colspan="3">No patients yet</td></tr>{% endfor %}
+</table>
+{% endblock %}
