@@ -1,8 +1,7 @@
 <div align="center">
 
 <!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090979,50:0052D4,100:00D4FF&height=210&section=header&text=Hospital%20Security%20Portal&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Cybersecurity%20Basics%20%7C%20Vulnerable%20vs.%20Hardened%20Web%20Application&descAlignY=60&descSize=16" width="100%"/>
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090979,50:0052D4,100:00D4FF&height=210&section=header&text=Hospital%20Security%20Portal&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Cybersecurity%20%20%7C%20Supervised%20by%20Eng.%20Farah%20Abu%20El-Azm&descAlignY=62&descSize=16" width="100%"/>
 <!-- Animated Typing Subtitle -->
 <a href="https://github.com/v7med7elmy-ai/hospital-security-project">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=750&lines=Securing+Healthcare+Data+Before+Production;Penetration+Testing%3A+sqlmap+%7C+Burp+Suite+%7C+OWASP+ZAP;Mitigating+SQL+Injection%2C+IDOR%2C+CSRF+%26+Brute-Force" alt="Typing SVG" />
@@ -19,7 +18,7 @@
 
 ![TLS](https://img.shields.io/badge/HTTPS-TLS_Secured-00C853?style=for-the-badge&logo=letsencrypt&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-00D4FF?style=for-the-badge)
-![Supervised By](https://img.shields.io/badge/Supervised_By-Eng.Farah_Abuelazm-090979?style=for-the-badge)
+
 
 <br/><br/>
 <br/><br/>
