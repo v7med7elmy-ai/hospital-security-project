@@ -19,7 +19,7 @@
 
 ![TLS](https://img.shields.io/badge/HTTPS-TLS_Secured-00C853?style=for-the-badge&logo=letsencrypt&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-00D4FF?style=for-the-badge)
-![Supervised By](https://img.shields.io/badge/Supervised_By-Eng._Farah_Abou_El--Azm-090979?style=for-the-badge)
+![Supervised By](https://img.shields.io/badge/Supervised_By-Eng.Farah_Abuelazm-090979?style=for-the-badge)
 
 <br/><br/>
 <br/><br/>
@@ -172,11 +172,10 @@ Open: `https://127.0.0.1:5001` *(Accept the self-signed certificate warning for 
 </details>
 
 <br/>
-## Academic Supervision
+ Academic Supervision
 
-* **Course:** Cybersecurity Basics
-* **Supervised by:** Eng. Farah Abou El-Azm
-
+* **Course:** Cybersecurity 
+* **Supervised by:** Eng.Farah Abuelazm
 > **Ethical Disclaimer:** This project is created strictly for educational...
 > **Ethical Disclaimer:** This project is created strictly for educational and academic purposes in a controlled local lab environment. Do not deploy the vulnerable version on any public network.
 
